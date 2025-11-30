@@ -321,6 +321,7 @@ import HeaderComponent from "./header/header";
 import { TeamSpendingGrid } from "./teamsGrid/teamsgrid";
 import { HomeLogin } from "./loginHome/homelogin";
 import AllTeamsComponent from "./allteams/allteamsComponent";
+import FooterComponent from "./footer/footer";
 
 const LOGIN_KEY = "SBPL_LOGIN"; // ✅ localStorage key
 
@@ -694,6 +695,7 @@ async function mongoUpdatePlayers(playersArray) {
           )}
         </>
       )}
+      <FooterComponent/>
     </div>
   );
 }
