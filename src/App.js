@@ -418,12 +418,14 @@ export default function App() {
     handleLoginState(false);
   };
 
-  const formatINR = (value) =>
-    new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
+ const formatINR = (value) =>
+    // new Intl.NumberFormat("en-IN", {
+    //   style: "currency",
+    //   currency: "INR",
+    //   maximumFractionDigits: 0,
+     `pts ${new Intl.NumberFormat("en-IN", {
       maximumFractionDigits: 0,
-    }).format(value);
+    }).format(value)}`;
 
   useEffect(() => {
     if (!players || players.length === 0) {
@@ -468,13 +470,30 @@ export default function App() {
     setTeamStats(stats);
   }, [players]);
 
+  // function updateItem(index, field, value) {
+  //   setPlayers((prev) => {
+  //     const copy = (prev || []).map((it) => ({ ...it }));
+  //     copy[index] = { ...copy[index], [field]: value };
+  //     return copy;
+  //   });
+  // }
+
   function updateItem(index, field, value) {
-    setPlayers((prev) => {
-      const copy = (prev || []).map((it) => ({ ...it }));
-      copy[index] = { ...copy[index], [field]: value };
-      return copy;
-    });
-  }
+  setPlayers((prev) => {
+    const copy = (prev || []).map((it) => ({ ...it }));
+
+    if (copy[index]?.[field] !== value) {
+      copy[index] = {
+        ...copy[index],
+        [field]: value,
+        "last-updated": Date.now(),
+      };
+    }
+    console.log("copy",copy);
+    return copy;
+  });
+}
+
 
   function addRow() {
     setPlayers((prev) => [
