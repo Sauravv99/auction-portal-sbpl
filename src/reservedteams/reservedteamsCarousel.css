@@ -153,4 +153,7 @@
   .reserved-team-card{
     margin-top: 10%;
   }
+  .reserved-carousel{
+    margin-top: 0% !important;
+  }
 }

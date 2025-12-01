@@ -31,9 +31,12 @@
   } */
 
   @media (max-width: 650px) {
-    .carousel ,.player-grid{
+    .carousel,.player-grid{
       margin-top: 35% !important;
     }
+      /* .carousel{
+      margin-top: 0% !important;
+    } */
   }
 
 
