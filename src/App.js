@@ -178,7 +178,7 @@ function getLastUpdatedPlayerSinceLastSave(playersList, lastSaveTs) {
         "last-updated": Date.now(),
       };
     }
-    console.log("copy",copy);
+    // console.log("copy",copy);
     return copy;
   });
 }
@@ -375,8 +375,9 @@ async function mongoUpdatePlayers(playersArray) {
       // ---------- Trigger celebration if BOTH saves succeeded ----------
      if (gistSaved && mongoSaved) {
         const player = getLastUpdatedPlayerSinceLastSave(players, lastSaveTime);
-
-        if (player && !player.team == "Not Reserved") {
+        // console.log("fetched updated player",player);
+        // console.log(!(player?.Team == "Not Reserved"))
+        if (player && !(player?.Team == "Not Reserved") ) {
           setLastSoldPlayer(player);
           setShowSoldModal(true);
         } else {
