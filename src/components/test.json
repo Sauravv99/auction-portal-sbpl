@@ -158,7 +158,7 @@
     "Team": "Director King - Srimali Warriors",
     "PlayerName": "Atharva Joshi",
     "Address": "Zenda chowk, Dharampeth, Nagpur",
-    "DOB": "28-02-2025",
+    "DOB": "28-02-2000",
     "Contact": "8421473397",
     "Speciality": "Batting",
     "Price": 0,
@@ -200,7 +200,7 @@
     "Team": "Director King - Srimali Warriors",
     "PlayerName": "Pratik Ajay Vyas",
     "Address": "New Itwari Road, Nagpur",
-    "DOB": "01-12-5",
+    "DOB": "01-12-2005",
     "Contact": "9860039432",
     "Speciality": "Bowling",
     "Price": 0,
@@ -497,25 +497,11 @@
     "DOB": "16-10-1988",
     "Contact": "9595291329",
     "Speciality": "All-Rounder",
-    "Price": 0,
+    "Price": "0",
     "Sold": "No",
-    "last-updated": 1764570582944,
+    "last-updated": 1764845308596,
     "Reserved": false,
     "Image": "https://drive.google.com/open?id=1Icx_Bf53qY3Nczh7MCDKugULabhEU_de"
-  },
-  {
-    "Sr No": 37,
-    "Team": "Not Reserved",
-    "PlayerName": "Jitesh Trivedi",
-    "Address": "Badkas chowk, RSS Building, Mahal, Nagpur",
-    "DOB": "24-07-2025",
-    "Contact": "9172172598",
-    "Speciality": "All-Rounder",
-    "Price": 0,
-    "Sold": "No",
-    "last-updated": 1764570582944,
-    "Reserved": false,
-    "Image": "https://drive.google.com/open?id=1S12Ujh95HB1qKOZHJFK4mTlquk-DBCVh"
   },
   {
     "Sr No": 38,
@@ -581,9 +567,9 @@
     "DOB": "03-08-1986",
     "Contact": "8602639300",
     "Speciality": "All-Rounder",
-    "Price": 0,
+    "Price": "0",
     "Sold": "No",
-    "last-updated": 1764570582944,
+    "last-updated": 1764845242942,
     "Reserved": false,
     "Image": "https://drive.google.com/open?id=1zWXLNb5LKLuUvcLGOi8S5iRV6JYG-pax"
   },
@@ -658,20 +644,6 @@
     "Image": "https://drive.google.com/open?id=1_TpRFpzjEVM9wdUrgv7cFwS02kembS4f"
   },
   {
-    "Sr No": 48,
-    "Team": "Not Reserved",
-    "PlayerName": "Pankaj Bhavarlal Trivedi",
-    "Address": "Veterinary College, Manav Seva Nagar",
-    "DOB": "17-10-1982",
-    "Contact": "9890846624",
-    "Speciality": "Batting",
-    "Price": 0,
-    "Sold": "No",
-    "last-updated": 1764570582944,
-    "Reserved": false,
-    "Image": "https://drive.google.com/open?id=1SMOJjU8uehGYxUQqTv0ck4WQrABeV7Fu"
-  },
-  {
     "Sr No": 50,
     "Team": "Not Reserved",
     "PlayerName": "Dinesh Himmatlal Joshi",
@@ -679,9 +651,9 @@
     "DOB": "25-12-1990",
     "Contact": "7620180459",
     "Speciality": "All-Rounder",
-    "Price": 0,
+    "Price": "0",
     "Sold": "No",
-    "last-updated": 1764570582944,
+    "last-updated": 1764844899743,
     "Reserved": false,
     "Image": "https://drive.google.com/open?id=1aW1SO0Ae7LqiJkt7XRBcvZoA-JKL8Wwm"
   },
@@ -707,9 +679,9 @@
     "DOB": "30-12-2010",
     "Contact": "07620928284",
     "Speciality": "Bowling",
-    "Price": 0,
+    "Price": "0",
     "Sold": "No",
-    "last-updated": 1764570582944,
+    "last-updated": 1764844938697,
     "Reserved": false,
     "Image": "https://drive.google.com/open?id=1Z6CQHhTdp-mSuGLmaaklBxS_oFhQGoZQ"
   },
@@ -805,9 +777,9 @@
     "DOB": "10-10-1991",
     "Contact": "9579249091",
     "Speciality": "All-Rounder",
-    "Price": 0,
+    "Price": "0",
     "Sold": "No",
-    "last-updated": 1764570582944,
+    "last-updated": 1764845188196,
     "Reserved": false,
     "Image": "https://drive.google.com/open?id=1Mz67aGFO8JpCtI8XYiGwFd6MWEMcFUv_"
   },
@@ -835,7 +807,7 @@
     "Speciality": "Batting",
     "Price": "0",
     "Sold": "No",
-    "last-updated": 1764675939832,
+    "last-updated": 1764845018293,
     "Reserved": false,
     "Image": "https://drive.google.com/open?id=1Oy_-_jlKBeepYN_b5HUmgVBsIk14aoZj"
   },
@@ -865,7 +837,7 @@
     "Sold": "No",
     "Reserved": false,
     "Image": "https://drive.google.com/open?id=1gDFj-ncSja0wpNjbXRsnqSQw-8LAuU1e",
-    "last-updated": 1764675930030
+    "last-updated": 1764843681348
   },
   {
     "Sr No": 67,
@@ -877,7 +849,7 @@
     "Speciality": "Batting",
     "Price": "0",
     "Sold": "No",
-    "last-updated": 1764570582944,
+    "last-updated": 1764843674148,
     "Reserved": false,
     "Image": "https://drive.google.com/open?id=1hJbyunHkwMvOiocKM8rkZ-heK6S_-XSV"
   },
@@ -891,7 +863,7 @@
     "Speciality": "All-Rounder",
     "Price": "0",
     "Sold": "No",
-    "last-updated": 1764675922796,
+    "last-updated": 1764844639179,
     "Reserved": false,
     "Image": "https://drive.google.com/open?id=1GMk-OXJYT_OFL7B55ycsL2ZDsnn32Zhd"
   },
@@ -905,7 +877,7 @@
     "Speciality": "Batting",
     "Price": "0",
     "Sold": "No",
-    "last-updated": 1764842476168,
+    "last-updated": 1764844669089,
     "Reserved": false,
     "Image": "https://drive.google.com/open?id=1obDmA4PyQDkqWlR1mnpwTjEwt__S_9kx"
   },
@@ -919,7 +891,7 @@
     "Speciality": "Batting",
     "Price": "0",
     "Sold": "No",
-    "last-updated": 1764842538433,
+    "last-updated": 1764843698851,
     "Reserved": false,
     "Image": "https://drive.google.com/open?id=1Lif9Unq6i27x-B1KRAf656uNaYEq7u9k"
   },
@@ -933,7 +905,7 @@
     "Speciality": "All-Rounder",
     "Price": "0",
     "Sold": "No",
-    "last-updated": 1764841383996,
+    "last-updated": 1764844036924,
     "Reserved": false,
     "Image": "https://drive.google.com/open?id=1Icx_Bf53qY3Nczh7MCDKugULabhEU_de"
   },
@@ -947,8 +919,36 @@
     "Speciality": "All-Rounder",
     "Price": "0",
     "Sold": "No",
-    "last-updated": 1764842525949,
+    "last-updated": 1764843660083,
     "Reserved": false,
     "Image": "https://drive.google.com/open?id=1Icx_Bf53qY3Nczh7MCDKugULabhEU_de"
+  },
+  {
+    "Sr No": 37,
+    "Team": "Not Reserved",
+    "PlayerName": "Jitesh Trivedi",
+    "Address": "Badkas chowk, RSS Building, Mahal, Nagpur",
+    "DOB": "24-07-1980",
+    "Contact": "9172172598",
+    "Speciality": "All-Rounder",
+    "Price": 0,
+    "Sold": "No",
+    "last-updated": 1764570582944,
+    "Reserved": false,
+    "Image": "https://drive.google.com/open?id=1S12Ujh95HB1qKOZHJFK4mTlquk-DBCVh"
+  },
+  {
+    "Sr No": 48,
+    "Team": "Not Reserved",
+    "PlayerName": "Pankaj Bhavarlal Trivedi",
+    "Address": "Veterinary College, Manav Seva Nagar",
+    "DOB": "17-10-1982",
+    "Contact": "9890846624",
+    "Speciality": "Batting",
+    "Price": 0,
+    "Sold": "No",
+    "last-updated": 1764570582944,
+    "Reserved": false,
+    "Image": "https://drive.google.com/open?id=1SMOJjU8uehGYxUQqTv0ck4WQrABeV7Fu"
   }
 ]
