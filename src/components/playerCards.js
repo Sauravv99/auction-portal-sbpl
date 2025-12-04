@@ -51,6 +51,17 @@ function calculateAgeFromDOBString(dobStr) {
 }
 
 export function PlayerCard({ player = {}, index = 0, onChange, onRemove,viewMode }) {
+
+  const TEAM_NAMES = {
+    KKR: "Kalash Knight Riders",
+    CSK: "Central Super Kings",
+    SSS: "Shrimali Super Strikers",
+    "Bombaywala 11": "Bombaywala 11",
+    "Director King - Srimali Warriors": "Director King - Srimali Warriors",
+    "Nagpur Titans": "Nagpur Titans",
+    "Not Reserved": "Not Reserved",
+  };
+
   const age = calculateAgeFromDOBString(player.DOB);
   
 function toLowerNoSpace(text) {
@@ -79,7 +90,7 @@ function toLowerNoSpace(text) {
         <div className="d-flex justify-content-between align-items-start">
           <div>
             <h3 className="mb-0">{player.PlayerName || "Unnamed Player"}</h3>
-            <small className="team-name-class">{player.Team || "—"}</small>
+            <small className="team-name-class">{TEAM_NAMES[player.Team] || "—"}</small>
           </div>
 
           {/* <div className="text-end">
@@ -187,9 +198,9 @@ function toLowerNoSpace(text) {
                       >
                         <option value="Not Reserved">Select Team</option>
                         <option value="Bombaywala 11">Bombaywala 11</option>
-                        <option value="CSK">CSK</option>
-                        <option value="KKR">KKR</option>
-                        <option value="SSS">SSS</option>
+                        <option value="CSK">Central Super Kings</option>
+                        <option value="KKR">Kalash Knight Riders</option>
+                        <option value="SSS">Shrimali Super Strikers</option>
                         <option value="Nagpur Titans">Nagpur Titans</option>
                         <option value="Director King - Srimali Warriors">
                           Director King - Srimali Warriors

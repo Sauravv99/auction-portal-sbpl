@@ -9,7 +9,7 @@ import { TeamSpendingGrid } from "./teamsGrid/teamsgrid";
 import { HomeLogin } from "./loginHome/homelogin";
 import AllTeamsComponent from "./allteams/allteamsComponent";
 import FooterComponent from "./footer/footer";
-import { AuctionSaveCelebration } from "./celebrations/auctionCelebration";
+import { AuctionSaveCelebration, PlayerSoldModal } from "./celebrations/auctionCelebration";
 
 const LOGIN_KEY = "SBPL_LOGIN"; // ✅ localStorage key
 
@@ -26,6 +26,10 @@ export default function App() {
   const [token, setToken] = useState(process.env.REACT_APP_GITHUB_TOKEN);
   const [viewMode, setViewMode] = useState("carousel");
   const [showAuctionCelebration, setShowAuctionCelebration] = useState(false);
+
+  const [lastSaveTime, setLastSaveTime] = useState(0);        // timestamp of last successful save
+const [lastSoldPlayer, setLastSoldPlayer] = useState(null); // player to show in modal
+const [showSoldModal, setShowSoldModal] = useState(false);
 
 
   // ✅ login state now synced with localStorage
@@ -148,6 +152,19 @@ export default function App() {
 
     setTeamStats(stats);
   }, [players]);
+
+function getLastUpdatedPlayerSinceLastSave(playersList, lastSaveTs) {
+  const changedPlayers = (playersList || []).filter(
+    (p) => p && p["last-updated"] && p["last-updated"] > lastSaveTs
+  );
+
+  if (changedPlayers.length === 0) return null;
+
+  return changedPlayers.reduce((latest, curr) => {
+    if (!latest) return curr;
+    return curr["last-updated"] > latest["last-updated"] ? curr : latest;
+  }, null);
+}
 
 
   function updateItem(index, field, value) {
@@ -356,9 +373,21 @@ async function mongoUpdatePlayers(playersArray) {
       setSaving(false);
 
       // ---------- Trigger celebration if BOTH saves succeeded ----------
-      if (gistSaved && mongoSaved) {
-        setShowAuctionCelebration(true);
+     if (gistSaved && mongoSaved) {
+        const player = getLastUpdatedPlayerSinceLastSave(players, lastSaveTime);
+
+        if (player && !player.team == "Not Reserved") {
+          setLastSoldPlayer(player);
+          setShowSoldModal(true);
+        } else {
+          // no changes since last save -> do NOT show modal
+          console.log("No new updates since last save; skipping sold modal.");
+        }
+
+        setLastSaveTime(Date.now());
       }
+
+
     }
   }
 }
@@ -442,9 +471,10 @@ async function mongoUpdatePlayers(playersArray) {
         </>
       )}
       {login ? <FooterComponent/> : ("")}
-       <AuctionSaveCelebration
-        open={showAuctionCelebration}
-        onClose={() => setShowAuctionCelebration(false)}
+      <PlayerSoldModal
+        open={showSoldModal}
+        onClose={() => setShowSoldModal(false)}
+        player={lastSoldPlayer}
       />
     </div>
   );
