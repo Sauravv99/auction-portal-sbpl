@@ -133,8 +133,8 @@
 
 .ps-player-photo-wrapper {
   position: relative;
-  width: 155px;
-  height: 155px;
+  width: -webkit-fill-available;
+  /* height: 155px; */
   border-radius: 1.1rem;
   overflow: hidden;
   box-shadow:
