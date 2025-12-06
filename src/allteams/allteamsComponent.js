@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import kkrLogo from "../assests/images/KKR-logo.jpg";
 import cskLogo from "../assests/images/CSK-logo.jpg";
 import bwLogo from "../assests/images/Bombaywala 11-logo.jpg";
@@ -8,7 +8,7 @@ import ntLogo from "../assests/images/Nagpur Titans-logo.jpg";
 import "./allteams.css";
 
 const AllTeamsComponent = ({ players = [] }) => {
-  // ✅ Group ALL players by Team (no Reserved filter)
+
   const teams = useMemo(() => {
     const grouped = {};
 
@@ -18,15 +18,26 @@ const AllTeamsComponent = ({ players = [] }) => {
       grouped[teamName].push(p);
     });
 
+    // helper to shuffle an array without mutating original
+    const shuffle = (arr) => {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+
+    // 🔀 ONLY shuffle players for team "Not Reserved"
+    if (grouped["Not Reserved"]) {
+      grouped["Not Reserved"] = shuffle(grouped["Not Reserved"]);
+    }
+
     return Object.entries(grouped); // [teamName, players[]]
   }, [players]);
 
   if (teams.length === 0) {
-    return (
-      <div className="alert alert-info my-3">
-        No players found.
-      </div>
-    );
+    return <div className="alert alert-info my-3">Loading players.. Please wait</div>;
   }
 
   // Logos and display names (same as carousel)
@@ -56,7 +67,7 @@ const AllTeamsComponent = ({ players = [] }) => {
 
           // still limiting to 5 for display; remove .slice if you want full list
           // const playersToShow = teamPlayers.slice(0, 5);
-          const playersToShow = teamPlayers
+          const playersToShow = teamPlayers;
 
           return (
             <div key={teamName} className="reserved-team-card shadow-lg">
