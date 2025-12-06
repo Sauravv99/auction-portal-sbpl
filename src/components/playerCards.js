@@ -1,7 +1,7 @@
+// PlayerCard.jsx
 import React from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
-import defaultImg from "../assests/images/default-img.png";
 import "./players.css";
 
 function parseDOBString(dobStr) {
@@ -50,8 +50,14 @@ function calculateAgeFromDOBString(dobStr) {
   return age >= 0 ? age : null;
 }
 
-export function PlayerCard({ player = {}, index = 0, onChange, onRemove,viewMode }) {
-
+export function PlayerCard({
+  player = {},
+  index = 0,
+  onChange,
+  onRemove,
+  viewMode,
+  saveToGist,
+}) {
   const TEAM_NAMES = {
     KKR: "Kalash Knight Riders",
     CSK: "Central Super Kings",
@@ -63,155 +69,242 @@ export function PlayerCard({ player = {}, index = 0, onChange, onRemove,viewMode
   };
 
   const age = calculateAgeFromDOBString(player.DOB);
-  
-function toLowerNoSpace(text) {
-  if (typeof text !== "string") return "";
-  return text.toLowerCase().replace(/\s+/g, "");
-}
 
-  const playerImage = player.Image
-    ?require(`../assests/playerImages/image-${toLowerNoSpace(player.PlayerName)}.jpg`)
-    : require(`../assests/images/default-img.png`);
+  const isReserved =
+    player.Reserved === true ||
+    player.Reserved === "Yes" ||
+    player.Reserved === "true";
+
+  const isSold = String(player.Sold || "").toLowerCase() === "yes";
+
+  function soldPlayer(idx) {
+    if (isReserved) return;
+    if (isSold) {
+      onChange(idx, "Sold", "No");
+    } else {
+      onChange(idx, "Sold", "Yes");
+    }
+  }
+
+  function toLowerNoSpace(text) {
+    if (typeof text !== "string") return "";
+    return text.toLowerCase().replace(/\s+/g, "");
+  }
+
+  let playerImage;
+  try {
+    playerImage = player.Image
+      ? require(`../assests/playerImages/image-${toLowerNoSpace(
+          player.PlayerName
+        )}.jpg`)
+      : require(`../assests/images/default-img.png`);
+  } catch (e) {
+    playerImage = require(`../assests/images/default-img.png`);
+  }
+
+  const currentPrice = Number(player.Price || 0) || 0;
+
+  const handlePriceChange = (val) => {
+    const n = Number(val);
+    if (Number.isNaN(n) || n < 0) {
+      onChange(index, "Price", 0);
+    } else {
+      onChange(index, "Price", n);
+    }
+  };
+
+  const adjustPrice = (delta) => {
+    const next = Math.max(0, currentPrice + delta);
+    onChange(index, "Price", next);
+  };
+
+  // Status pill label + style
+  const statusLabel = isReserved
+    ? "Reserved"
+    : isSold
+    ? "Sold"
+    : "In Auction";
+
+  const statusClass = isReserved
+    ? "status-pill-reserved"
+    : isSold
+    ? "status-pill-sold"
+    : "status-pill-live";
 
   return (
-    <div className={`player-card player-card-${viewMode} rounded-3 shadow-sm border p-3 d-flex align-items-center gap-3`}>
-      <div className="card-left d-flex align-items-center justify-content-center">
-        <div className="">
-          {/* <i className="bi bi-person fs-2" aria-hidden="true"></i> */}
-          <img
-            src={playerImage}
-            alt={player.PlayerName}
-            className="player-image"
-          />
-        </div>
-      </div>
-
-      <div className="card-right flex-grow-1">
-        <div className="d-flex justify-content-between align-items-start">
-          <div>
-            <h3 className="mb-0">{player.PlayerName || "Unnamed Player"}</h3>
-            <small className="team-name-class">{TEAM_NAMES[player.Team] || "—"}</small>
-          </div>
-
-          {/* <div className="text-end">
-            <div className="text-muted small">Sr {player.id ?? index + 1}</div>
-            <button
-              type="button"
-              className="btn btn-sm btn-outline-danger mt-2"
-              onClick={() => onRemove(index)}
-            >
-              Remove
-            </button>
-          </div> */}
-        </div>
-
-        <div className="row mt-3 gx-2 gy-2">
-          <div className="col-12 col-md-6">
-            <label className="form-label small mb-1">Player Name</label>
-            <input
-              className="form-control form-control-sm"
-              value={player.PlayerName ?? ""}
-              readOnly
-              disabled
-            />
-          </div>
-
-          {player.Reserved ? (
-            <div className="col-12 col-md-6">
-              <label className="form-label small mb-1">Team</label>
-              <input
-                className="form-control form-control-sm"
-                value={player.Team ?? ""}
-                readOnly
-                disabled
+    <div
+      className={`player-card player-card-${viewMode} auction-card rounded-3 border`}
+    >
+      <div className="auction-card-layout">
+        {/* LEFT: PLAYER INFO */}
+        <div className="auction-player-info">
+          <div className="auction-player-header d-md-flex">
+            <div className="auction-avatar-wrapper">
+              <img
+                src={playerImage}
+                alt={player.PlayerName}
+                className="player-image"
               />
             </div>
-          ) : (
-            " "
-          )}
 
-          <div className="col-6 col-md-3">
-            <label className="form-label small mb-1">Age</label>
-            <div className="form-control form-control-sm" aria-live="polite">
-              {age !== null ? `${age} yrs` : "—"}
+            <div className="auction-player-text">
+              <div className="auction-name-row">
+                <h2 className="auction-player-name mb-0">
+                  {player.PlayerName || "Unnamed Player"}
+                </h2>
+                {statusLabel != "In Auction" &&
+                <span className={`status-pill ${statusClass}`}>
+                    {statusLabel}
+                  </span>
+                }
+              </div>
+              <div className="auction-team-line">
+                <span className="team-name-class">
+                  {TEAM_NAMES[player.Team] || "—"}
+                </span>
+              </div>
+              <div className="auction-meta-row">
+                <span className="auction-meta-chip">
+                  Age: {age !== null ? `${age} yrs` : "—"}
+                </span>
+                <span className="auction-meta-chip">
+                  Role: {player.Speciality || "—"}
+                </span>
+              </div>
             </div>
           </div>
 
-          <div className="col-6 col-md-3">
-            <label className="form-label small mb-1">Contact</label>
-            <input
-              className="form-control form-control-sm"
-              value={player.Contact ?? ""}
-              readOnly
-              disabled
-            />
-          </div>
-
-          <div className="col-6 col-md-3">
-            <label className="form-label small mb-1">Speciality</label>
-            <input
-              className="form-control form-control-sm"
-              value={player.Speciality ?? ""}
-              readOnly
-              disabled
-            />
-          </div>
-
-         
-            <>
-              <div className="pt-2 mt-2">
-                <h4>Bid Details : </h4>
+          <div className="auction-bio-grid">
+            <div className="auction-field">
+              <label className="auction-label">Contact</label>
+              <div className="auction-field-value">
+                {player.Contact || "—"}
               </div>
-              {!player.Reserved ? (
-                  <div className="d-flex">
-                    {/* Sold - EDITABLE */}
-                    <div className="col-3 col-md-3">
-                      <label className="form-label small mb-1">Sold</label>
-                      <select
-                        className="form-select form-select-sm"
-                        value={player.Sold ?? ""}
-                        onChange={(e) => onChange(index, "Sold", e.target.value)}
-                      >
-                        <option value="">Select</option>
-                        <option value="Yes">Yes</option>
-                        <option value="No">No</option>
-                      </select>
-                    </div>
+            </div>
+            <div className="auction-field">
+              <label className="auction-label">Speciality</label>
+              <div className="auction-field-value address-field">
+                {player.Speciality || "—"}
+              </div>
+            </div>
+          </div>
+        </div>
 
-                    {/* Price - EDITABLE */}
-                    <div className="col-3 col-md-3 ps-1">
-                      <label className="form-label small mb-1">Price</label>
-                      <input
-                        type="number"
-                        className="form-control form-control-sm"
-                        value={player.Price ?? ""}
-                        onChange={(e) => onChange(index, "Price", e.target.value)}
-                      />
-                    </div>
+        {/* RIGHT: LIVE AUCTION PANEL */}
+        <div className="auction-bid-panel">
+          <div className="auction-bid-header">
+            <span className="auction-bid-label">Live Bid Panel</span>
 
-                    <div className="col-6 col-md-6 ps-1">
-                      <label className="form-label small mb-1">Team</label>
-                      <select
-                        className="form-select form-select-sm"
-                        value={player.Team ?? ""}
-                        onChange={(e) => onChange(index, "Team", e.target.value)}
-                      >
-                        <option value="Not Reserved">Select Team</option>
-                        <option value="Bombaywala 11">Bombaywala 11</option>
-                        <option value="CSK">Central Super Kings</option>
-                        <option value="KKR">Kalash Knight Riders</option>
-                        <option value="SSS">Shrimali Super Strikers</option>
-                        <option value="Nagpur Titans">Nagpur Titans</option>
-                        <option value="Director King - Srimali Warriors">
-                          Director King - Srimali Warriors
-                        </option>
-                      </select>
-                    </div>
+            {/* Latest Bid chip with animation */}
+            {!isReserved && (
+              <div className="latest-bid-chip">
+                Latest Bid: <span className="latest-bid-value">{currentPrice.toLocaleString("en-IN")}</span> pts
+              </div>
+            )}
+          </div>
+
+          {isReserved ? (
+            <p className="not-available mt-2">
+              This player is not available for auction as they are reserved by{" "}
+              <strong>{TEAM_NAMES[player.Team] || player.Team}</strong>.
+            </p>
+          ) : (
+            <>
+              {/* Current bid display + quick increments */}
+              <div className="auction-price-section">
+                <div className="auction-price-display">
+                  <span className="price-label">Current Bid</span>
+                  <div className="price-value-row">
+                    <span className="price-prefix">pts</span>
+                    <input
+                      type="number"
+                      className="price-input"
+                      value={currentPrice}
+                      onChange={(e) => handlePriceChange(e.target.value)}
+                    />
                   </div>
-              ):(
-                <p className="not-available">This player is not available for auction as the player is reserved by {player.Team} team</p>
-              )}
+                </div>
+
+                <div className="auction-quick-bids">
+                  <span className="quick-bid-label">Quick Bids</span>
+                  <div className="quick-bid-buttons">
+                    <button
+                      type="button"
+                      className="quick-bid-btn"
+                      onClick={() => adjustPrice(1000000)}
+                    >
+                      +10L
+                    </button>
+                    <button
+                      type="button"
+                      className="quick-bid-btn"
+                      onClick={() => adjustPrice(2000000)}
+                    >
+                      +20L
+                    </button>
+                    <button
+                      type="button"
+                      className="quick-bid-btn"
+                      onClick={() => adjustPrice(5000000)}
+                    >
+                      +50L
+                    </button>
+                    <button
+                      type="button"
+                      className="quick-bid-btn"
+                      onClick={() => adjustPrice(6000000)}
+                    >
+                      +60L
+                    </button>
+                    <button
+                      type="button"
+                      className="quick-bid-btn subtle"
+                      onClick={() => handlePriceChange(0)}
+                    >
+                      Reset
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Team + Sold toggle */}
+              <div className="auction-controls-row">
+                <div className="auction-team-select-wrap">
+                  <label className="auction-label">Team</label>
+                  <select
+                    className="form-select form-select-sm auction-team-select"
+                    value={player.Team ?? ""}
+                    onChange={(e) =>
+                      onChange(index, "Team", e.target.value)
+                    }
+                  >
+                    <option value="Not Reserved">Select Team</option>
+                    <option value="Bombaywala 11">Bombaywala 11</option>
+                    <option value="CSK">Central Super Kings</option>
+                    <option value="KKR">Kalash Knight Riders</option>
+                    <option value="SSS">Shrimali Super Strikers</option>
+                    <option value="Nagpur Titans">Nagpur Titans</option>
+                    <option value="Director King - Srimali Warriors">
+                      Director King - Srimali Warriors
+                    </option>
+                  </select>
+                </div>
+
+                <div className="auction-sold-toggle-wrap">
+                  <label className="auction-label">&nbsp;</label>
+                  <button
+                    type="button"
+                    className={`sold-toggle-btn ${
+                      isSold ? "sold-on" : "sold-off"
+                    }`}
+                    onClick={() => soldPlayer(index)}
+                  >
+                    {isSold ? "Mark Unsold" : "Mark as Sold"}
+                  </button>
+                </div>
+              </div>
             </>
+          )}
         </div>
       </div>
     </div>

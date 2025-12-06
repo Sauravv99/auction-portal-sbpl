@@ -1,117 +1,22 @@
- .carousel-control-prev-icon, .carousel-control-next-icon { width:32px; height:32px; }
+/* ===== CAROUSEL + FILTER BAR (for PlayersCarousel) ===== */
 
-  @media (max-width: 576px) {
-    .player-card { flex-direction: column; align-items: stretch; background-color: #b9dbf8; }
-    .card-left { width: 100%; display:flex; justify-content:center; padding-bottom:8px; }
-    .player-grid{
-      margin-top: 15% !important;
-    }
-  }
-
-   @media (min-width: 1200px) {
-    .carousel , .player-grid{
-      margin-top: 7% !important;
-    }
-  }
-   @media (min-width: 650px) and (max-width:850px) {
-    .carousel , .player-grid{
-      margin-top: 22% !important;
-    }
-  }
-   @media (min-width: 850px) and (max-width:1200px) {
-    .carousel , .player-grid{
-      margin-top: 15% !important;
-    }
-  }
-
-   /* @media (max-width: 1200px) {
-    .carousel , .player-grid{
-      margin-top: 25% !important;
-    }
-  } */
-
-  @media (max-width: 650px) {
-    .carousel,.player-grid{
-      margin-top: 35% !important;
-    }
-      /* .carousel{
-      margin-top: 0% !important;
-    } */
-  }
-
-
-
-
-@media (min-width: 800px) {
-   .player-card {
-    height: 400px;
-}
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  width: 32px;
+  height: 32px;
 }
 
-.player-card {
-    /* background-color: #d0e5f7;  */
-    background-color: #121213;
-    color: white;
-}
-
-.player-card-grid{
-  margin: 15px;
-}
-
-/* .profile-icon {
-    width: 68px;
-    height: 68px;
-    display: flex;
-    border-radius: 12%;
-    color: white;
-    justify-content: center;
-    background-color: black;
-    align-items: anchor-center;
-} */
-.player-image{
-  width: 280px;
-  height: 280px;
-  border-radius: 5px;
-  margin: 6px 6px;
-}
-
-
-.carousel-control-next , .carousel-control-prev{
+.carousel-control-next,
+.carousel-control-prev {
   height: fit-content;
   top: 50%;
 }
-
-.form-select {
-  cursor: pointer;
-}
-
-.not-available{
-  margin: 18px 0px;
-  font-style: italic;
-  font-weight: 500;
-  color: aqua;
-}
-
-/* .player-grid{
-  margin-top: 5%;
-} */
-
-.carousel,.player-grid{
-  margin-top: 6%;
-}
-
-.player-grid{
-    overflow: scroll;
-    height: inherit;
-}
-
 
 /* 3D perspective for the whole carousel */
 .fancy-carousel {
   perspective: 1400px;
 }
 
-/* Base state for all items */
 .fancy-carousel .carousel-inner {
   transform-style: preserve-3d;
 }
@@ -125,14 +30,12 @@
     transform 0.6s ease;
 }
 
-/* Active item: visible and straight */
 .fancy-carousel .carousel-item.active {
   opacity: 1;
   transform: scale(1) translateY(0) rotateY(0deg);
   animation: flipInY 0.6s ease both;
 }
 
-/* Make sure the entering slide also gets the effect in both directions */
 .fancy-carousel .carousel-item-next.carousel-item-start,
 .fancy-carousel .carousel-item-prev.carousel-item-end {
   opacity: 1;
@@ -140,25 +43,10 @@
   animation: flipInY 0.6s ease both;
 }
 
-/* Optional: subtle depth for non-active slides */
 .fancy-carousel .carousel-item:not(.active) {
   z-index: 1;
 }
 
-/* Optional: fancy shadow & hover on the active card */
-.fancy-carousel .carousel-item.active .card,
-.fancy-carousel .carousel-item.active .player-card {
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-  transition: box-shadow 0.4s ease, transform 0.4s ease;
-}
-
-.fancy-carousel .carousel-item.active .card:hover,
-.fancy-carousel .carousel-item.active .player-card:hover {
-  transform: translateY(-4px) scale(1.01);
-  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.3);
-}
-
-/* The flip animation keyframes */
 @keyframes flipInY {
   0% {
     transform: perspective(1400px) rotateY(90deg) scale(0.85);
@@ -174,11 +62,515 @@
   }
 }
 
+/* Wrapper aligns with dark theme */
+.players-carousel-wrapper {
+  color: #e5e7eb;
+  margin-top: 1%;
+}
+
+/* Toolbar: filters + search */
+.carousel-toolbar {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(51, 65, 85, 0.8);
+}
+
+/* Filter pills */
+.filter-pills .filter-pill {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5f5;
+  padding-inline: 0.9rem;
+  padding-block: 0.35rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.filter-pills .filter-pill .pill-count {
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  font-size: 0.74rem;
+  color: #e5e7eb;
+}
+
+.filter-pills .filter-pill.active {
+  background: linear-gradient(135deg, #22c55e, #3b82f6);
+  color: #0b1120;
+  border-color: rgba(59, 130, 246, 0.8);
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.9);
+}
+
+/* Search input */
+.search-input-wrapper {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  inset-block: 0;
+  left: 0.75rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.search-input-dark {
+  padding-left: 2rem;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(51, 65, 85, 0.9);
+  color: #e5e7eb;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.search-input-dark::placeholder {
+  color: #64748b;
+}
+
+.search-input-dark:focus {
+  background: rgba(15, 23, 42, 0.98);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.7);
+  color: white;
+}
+
+/* Empty state when filters/search hide all players */
+.empty-filter-msg {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 1rem;
+  border: 1px dashed rgba(75, 85, 99, 0.9);
+  color: #9ca3af;
+}
+
+/* ===== LIVE AUCTION PLAYER CARD ===== */
+
+.player-card {
+  background: radial-gradient(circle at top, #020617 0, #020617 40%, #020617 100%);
+  color: #e5e7eb;
+  padding: 1.1rem 1.3rem;
+  border-radius: 1.2rem;
+  border: 1px solid rgba(51, 65, 85, 0.9);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+}
+
+/* main layout: left info + right bid panel */
+.auction-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* wider grid so things don't feel cramped */
+.auction-card-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.35fr);
+  gap: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .auction-card-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* LEFT SIDE: player info */
+.auction-player-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.auction-player-header {
+  /* display: flex; */
+  gap: 1rem;
+}
+
+.auction-avatar-wrapper {
+  flex-shrink: 0;
+}
+
+/* Bigger image, less face cut (top-aligned) */
+.player-image {
+  width: 190px;
+  height: 270px;
+  border-radius: 1rem;
+  /* object-fit: cover; */
+  /* object-position: top center; */
+  /* width: 100%;
+  height: 100%; */
+  object-fit: cover;
+  object-position: 30% 30%; 
+  border: 1px solid rgba(51, 65, 85, 0.9);
+}
+
+@media (max-width: 576px) {
+  .player-image {
+    width: 170px;
+    height: 220px;
+  }
+  .auction-avatar-wrapper{
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4%;
+  }
+}
+
+.auction-player-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.auction-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.auction-player-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.team-name-class {
+  color: #17ffd8;
+  font-weight: 900;
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+.auction-team-line {
+  font-size: 0.9rem;
+}
+
+.auction-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+}
+
+.auction-meta-chip {
+  font-size: 1rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(55, 65, 81, 0.9);
+}
+
+/* status pill */
+.status-pill {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.status-pill-live {
+  background: rgba(22, 163, 74, 0.15);
+  border-color: rgba(34, 197, 94, 0.9);
+  color: #bbf7d0;
+}
+
+.status-pill-sold {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.9);
+  color: #fecaca;
+}
+
+.status-pill-reserved {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(59, 130, 246, 0.9);
+  color: #bfdbfe;
+}
+
+/* small info grid (contact, address) */
+.auction-bio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 576px) {
+  .auction-bio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.auction-field {
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.6rem;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(31, 41, 55, 0.9);
+}
+
+.auction-label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #9ca3af;
+  margin-bottom: 0.1rem;
+}
+
+.auction-field-value {
+  font-size: 0.8rem;
+  color: #e5e7eb;
+}
+
+.address-field {
+  max-height: 3.2rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* RIGHT SIDE: live bid panel */
+.auction-bid-panel {
+  border-radius: 1rem;
+  padding: 0.85rem 0.9rem;
+  background: radial-gradient(
+    circle at top left,
+    rgba(34, 197, 94, 0.16),
+    rgba(15, 23, 42, 0.96)
+  );
+  border: 1px solid rgba(31, 41, 55, 0.95);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.auction-bid-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* "Live Bid Panel" label */
+.auction-bid-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+/* Latest Bid chip with animation */
+.latest-bid-chip {
+  font-size: 1rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(52, 211, 153, 0.7);
+  color: #a7f3d0;
+  animation: latestBidPulse 1.8s ease-in-out infinite;
+}
+
+.latest-bid-value {
+  font-weight: 600;
+}
+
+@keyframes latestBidPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.5);
+    transform: translateY(0);
+  }
+  50% {
+    box-shadow: 0 0 18px 4px rgba(45, 212, 191, 0.35);
+    transform: translateY(-1px);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.2);
+    transform: translateY(0);
+  }
+}
+
+/* price area */
+.auction-price-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.auction-price-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.9rem;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(55, 65, 81, 0.9);
+}
+
+.price-label {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.price-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.price-prefix {
+  font-size: 0.8rem;
+  color: #6ee7b7;
+}
+
+.price-input {
+  width: 130px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.9);
+  color: #f9fafb;
+  font-size: 1.05rem;
+  text-align: right;
+  padding: 0.1rem 0;
+  outline: none;
+}
+
+.price-input:focus {
+  border-color: #22c55e;
+}
+
+/* quick bid buttons */
+.auction-quick-bids {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.quick-bid-label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.quick-bid-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.quick-bid-btn {
+  border: none;
+  outline: none;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.78rem;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.12);
+  color: #bbf7d0;
+  border: 1px solid rgba(34, 197, 94, 0.7);
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.quick-bid-btn:hover {
+  background: rgba(34, 197, 94, 0.25);
+  transform: translateY(-1px);
+}
+
+.quick-bid-btn.subtle {
+  background: rgba(15, 23, 42, 0.9);
+  color: #cbd5f5;
+  border-color: rgba(148, 163, 184, 0.8);
+}
+
+/* controls row: team + sold toggle */
+.auction-controls-row {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 0.2rem;
+}
+
+@media (max-width: 576px) {
+  .auction-controls-row {
+    flex-direction: column;
+  }
+}
+
+.auction-team-select-wrap {
+  flex: 1.2;
+}
+
+.auction-sold-toggle-wrap {
+  flex: 0.9;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.auction-team-select {
+  background: rgba(15, 23, 42, 0.95);
+  border-color: rgba(55, 65, 81, 0.95);
+  color: #e5e7eb;
+}
+
+.auction-team-select:focus {
+  background: rgba(15, 23, 42, 0.98);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.7);
+}
+
+/* sold toggle button */
+.sold-toggle-btn {
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
+}
+
+.sold-toggle-btn.sold-off {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  color: #0b1120;
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.5);
+}
+
+.sold-toggle-btn.sold-on {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  color: #0b1120;
+  box-shadow: 0 8px 20px rgba(248, 115, 22, 0.5);
+}
+
+.sold-toggle-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 11px 24px rgba(0, 0, 0, 0.7);
+}
+
+.sold-toggle-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* reserved text */
+.not-available {
+  margin: 0.3rem 0 0.1rem;
+  font-style: italic;
+  font-weight: 500;
+  color: #7dd3fc;
+  font-size: 0.9rem;
+}
 
 
-.team-name-class{
-    color: #17ffd8;
-    font-weight: 900;
-    font-size: 1.1rem;
-    font-style: italic;
+.carousel-control-next{
+  justify-content: right;
+}
+.carousel-control-prev{
+  justify-content: left;
 }

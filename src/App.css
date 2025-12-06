@@ -41,7 +41,7 @@
   height: 100vh;
   background-color: #232323;
   margin-top: -1%;
-  overflow: scroll;
+  overflow: auto;
 }
 
 .app-carousel{

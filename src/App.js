@@ -1,6 +1,6 @@
 // src/App.jsx
 import React, { useEffect, useState, useCallback } from "react";
-import PlayersCardsBootstrap, { PlayerCard } from "./components/playerCards";
+import { PlayerCard } from "./components/playerCards";
 import PlayersCarousel from "./components/playerCarousel";
 import "./App.css";
 import PlayerGrid from "./components/playerGrid";
@@ -9,7 +9,7 @@ import { TeamSpendingGrid } from "./teamsGrid/teamsgrid";
 import { HomeLogin } from "./loginHome/homelogin";
 import AllTeamsComponent from "./allteams/allteamsComponent";
 import FooterComponent from "./footer/footer";
-import { AuctionSaveCelebration, PlayerSoldModal } from "./celebrations/auctionCelebration";
+import { PlayerSoldModal } from "./celebrations/auctionCelebration";
 
 const LOGIN_KEY = "SBPL_LOGIN"; // ✅ localStorage key
 
@@ -25,7 +25,7 @@ export default function App() {
   const [error, setError] = useState(null);
   const [token, setToken] = useState(process.env.REACT_APP_GITHUB_TOKEN);
   const [viewMode, setViewMode] = useState("carousel");
-  const [showAuctionCelebration, setShowAuctionCelebration] = useState(false);
+  // const [showAuctionCelebration, setShowAuctionCelebration] = useState(false);
 
   const [lastSaveTime, setLastSaveTime] = useState(0);        // timestamp of last successful save
 const [lastSoldPlayer, setLastSoldPlayer] = useState(null); // player to show in modal
@@ -182,7 +182,7 @@ function getLastUpdatedPlayerSinceLastSave(playersList, lastSaveTs) {
     return copy;
   });
 }
-
+// console.log("Renderinggggggggg")
 
   function addRow() {
     setPlayers((prev) => [
@@ -210,11 +210,11 @@ function getLastUpdatedPlayerSinceLastSave(playersList, lastSaveTs) {
   }
 
   // save token locally (for local testing)
-  function saveTokenToLocal() {
-    localStorage.setItem("GH_TOKEN", token);
-    setToken(token);
-    alert("Token saved to localStorage (demo only).");
-  }
+  // function saveTokenToLocal() {
+  //   localStorage.setItem("GH_TOKEN", token);
+  //   setToken(token);
+  //   alert("Token saved to localStorage (demo only).");
+  // }
 
 
   
@@ -325,6 +325,7 @@ async function mongoUpdatePlayers(playersArray) {
   let mongoSaved = false;
 
   setSaving(true);
+  // console.log("payload",payload);
   try {
     // ---------- Save to GitHub Gist ----------
     const patchBody = {
