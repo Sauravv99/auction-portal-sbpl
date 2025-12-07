@@ -228,6 +228,13 @@ export function PlayerCard({
                 <div className="auction-quick-bids">
                   <span className="quick-bid-label">Quick Bids</span>
                   <div className="quick-bid-buttons">
+                     <button
+                      type="button"
+                      className="quick-bid-btn"
+                      onClick={() => adjustPrice(500000)}
+                    >
+                      +5L
+                    </button>
                     <button
                       type="button"
                       className="quick-bid-btn"
