@@ -9,7 +9,7 @@ export function HomeLogin({ players, setLogin }) {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
 
-  const STATIC_PASSWORD = "sbplauction";
+  const STATIC_PASSWORD = "sbplauction2027";
 
   const handleSubmit = (e) => {
     e.preventDefault();

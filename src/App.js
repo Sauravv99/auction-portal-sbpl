@@ -16,6 +16,7 @@ const LOGIN_KEY = "SBPL_LOGIN"; // ✅ localStorage key
 export default function App() {
   const GIST_ID = process.env.REACT_APP_GIST_ID; // or read from env/server later
   const FILE_NAME = "players_list.json";
+  // <script src="https://gist.github.com/Sauravv99/3aef8cf42a759ac222c3c4b7a13c90fb.js"></script>
   const GIST_API = `https://api.github.com/gists/${GIST_ID}`;
   const API_BASE = process.env.REACT_APP_API_URL || "http://localhost:5000"; // render URL in prod
   
