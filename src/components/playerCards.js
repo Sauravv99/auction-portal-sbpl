@@ -3,6 +3,10 @@ import React from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "./players.css";
+import {
+  AUCTION_TEAMS,
+  PLAYER_BASE_PRICE,
+} from "../utils/auctionRules";
 
 function parseDOBString(dobStr) {
   // Accepts "DD-MM-YYYY" or "DD/MM/YYYY" or ISO "YYYY-MM-DD"
@@ -103,19 +107,23 @@ export function PlayerCard({
     playerImage = require(`../assests/images/default-img.png`);
   }
 
-  const currentPrice = Number(player.Price || 0) || 0;
+  const savedPrice = Number(player.Price);
+  const currentPrice =
+    Number.isSafeInteger(savedPrice) && savedPrice >= PLAYER_BASE_PRICE
+      ? savedPrice
+      : PLAYER_BASE_PRICE;
 
   const handlePriceChange = (val) => {
     const n = Number(val);
-    if (Number.isNaN(n) || n < 0) {
-      onChange(index, "Price", 0);
+    if (!Number.isSafeInteger(n) || n < PLAYER_BASE_PRICE) {
+      onChange(index, "Price", PLAYER_BASE_PRICE);
     } else {
       onChange(index, "Price", n);
     }
   };
 
   const adjustPrice = (delta) => {
-    const next = Math.max(0, currentPrice + delta);
+    const next = currentPrice + delta;
     onChange(index, "Price", next);
   };
 
@@ -172,20 +180,20 @@ export function PlayerCard({
                   Role: {player.Speciality || "—"}
                 </span>
               </div>
-            </div>
-          </div>
 
-          <div className="auction-bio-grid">
-            <div className="auction-field">
-              <label className="auction-label">Contact</label>
-              <div className="auction-field-value">
-                {player.Contact || "—"}
-              </div>
-            </div>
-            <div className="auction-field">
-              <label className="auction-label">Speciality</label>
-              <div className="auction-field-value address-field">
-                {player.Speciality || "—"}
+              <div className="auction-bio-grid">
+                <div className="auction-field">
+                  <label className="auction-label">Contact</label>
+                  <div className="auction-field-value">
+                    {player.Contact || "—"}
+                  </div>
+                </div>
+                <div className="auction-field">
+                  <label className="auction-label">Speciality</label>
+                  <div className="auction-field-value address-field">
+                    {player.Speciality || "—"}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -220,6 +228,8 @@ export function PlayerCard({
                     <input
                       type="number"
                       className="price-input"
+                      min={PLAYER_BASE_PRICE}
+                      step="1"
                       value={currentPrice}
                       onChange={(e) => handlePriceChange(e.target.value)}
                     />
@@ -246,7 +256,7 @@ export function PlayerCard({
                     <button
                       type="button"
                       className="quick-bid-btn"
-                      onClick={() => adjustPrice(2000000)}
+                        onClick={() => adjustPrice(PLAYER_BASE_PRICE)}
                     >
                       +20L
                     </button>
@@ -267,7 +277,7 @@ export function PlayerCard({
                     <button
                       type="button"
                       className="quick-bid-btn subtle"
-                      onClick={() => handlePriceChange(0)}
+                      onClick={() => handlePriceChange(PLAYER_BASE_PRICE)}
                     >
                       Reset
                     </button>
@@ -286,13 +296,15 @@ export function PlayerCard({
                       onChange(index, "Team", e.target.value)
                     }
                   >
-                    <option value="Not Reserved">Select Team</option>
+                    <option value="">Select Team</option>
+                    <option value="Not Reserved">Not Reserved</option>
                     {/* <option value="Bombaywala 11">Bombaywala 11</option> */}
                     {/* <option value="CSK">Central Super Kings</option> */}
-                    <option value="KKR">Kalash Knight Riders</option>
-                    <option value="SSS">Shrimali Super Strikers</option>
-                    <option value="NT">Nagpur Titans</option>
-                    <option value="RCB">Royal Challengers Brahmin</option>
+                    {AUCTION_TEAMS.map((team) => (
+                      <option key={team} value={team}>
+                        {TEAM_NAMES[team]}
+                      </option>
+                    ))}
                     {/* <option value="Director King - Srimali Warriors"> Director King - Srimali Warriors </option> */}
                   </select>
                 </div>

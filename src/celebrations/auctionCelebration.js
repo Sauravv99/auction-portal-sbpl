@@ -5,6 +5,7 @@
 import React, { useEffect, useRef } from "react";
 import "./auctionCelebration.css";
 import soldSound from "../assests/sound/sold-music.mp3"; // same sound file
+import { PLAYER_BASE_PRICE } from "../utils/auctionRules";
 
 export function PlayerSoldModal({ open, onClose, player }) {
 
@@ -58,7 +59,7 @@ export function PlayerSoldModal({ open, onClose, player }) {
 
   const playerName = player.PlayerName || player.name || "Unknown Player";
   const teamName = TEAM_NAMES[player.Team] || TEAM_NAMES[player.Team]  || "Unknown Team";
-  const basePrice = 2000000;
+  const basePrice = PLAYER_BASE_PRICE;
   const soldPrice = player.Price || player.FinalBid || player.finalBid || null;
 
   // safer image resolution

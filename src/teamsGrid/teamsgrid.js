@@ -6,6 +6,7 @@ import sssLogo from "../assests/images/SSS-logo.jpg";
 import swLogo from "../assests/images/Director King - Srimali Warriors-logo.jpg";
 import ntLogo from "../assests/images/Nagpur Titans-logo.jpg";
 import "./teamsgrid.css";
+import { calculateMaxBid, PLAYER_BASE_PRICE, SQUAD_SIZE } from "../utils/auctionRules";
 
 export function TeamSpendingGrid({ teamStats, purse, formatINR }) {
  const TEAM_LOGOS = {
@@ -27,8 +28,6 @@ export function TeamSpendingGrid({ teamStats, purse, formatINR }) {
     "NT": "Nagpur Titans",
   };
 
-  const TOTAL_PLAYERS = 6;
-  const BASE_PRICE = 2000000;   // 20L
   const WARNING_THRESHOLD = 5000000; // 50L
 
   return (
@@ -37,17 +36,11 @@ export function TeamSpendingGrid({ teamStats, purse, formatINR }) {
 
       <div className="team-spending-grid">
         {teamStats.map(({ team, spent, remaining, playersBought }) => {
-          const isSquadComplete = playersBought >= TOTAL_PLAYERS;
+          const isSquadComplete = playersBought >= SQUAD_SIZE;
 
-          // Max bid calculation
-          let maxBid = 0;
-          if (!isSquadComplete) {
-            const remainingPlayers = TOTAL_PLAYERS - playersBought;      // including current
-            const futurePlayers = Math.max(remainingPlayers - 1, 0);     // after current
-            maxBid = Math.max(remaining - futurePlayers * BASE_PRICE, 0);
-          }
+          const maxBid = calculateMaxBid(remaining, playersBought);
 
-          const isCritical = maxBid === BASE_PRICE && !isSquadComplete;        // 🔴
+          const isCritical = maxBid === PLAYER_BASE_PRICE && !isSquadComplete; // 🔴
           const isLowPurse = maxBid > 0 && maxBid < WARNING_THRESHOLD;         // 🟡
 
           const cardClasses = [
@@ -66,7 +59,7 @@ export function TeamSpendingGrid({ teamStats, purse, formatINR }) {
             .join(" ");
 
           const completionPercent = Math.min(
-            (playersBought / TOTAL_PLAYERS) * 100,
+            (playersBought / SQUAD_SIZE) * 100,
             100
           );
 
@@ -93,7 +86,7 @@ export function TeamSpendingGrid({ teamStats, purse, formatINR }) {
                   <div className="team-name">{TEAM_NAMES[team] || team}</div>
                   {/* 📊 Squad completion small text */}
                   <div className="team-squad-text">
-                    Squad: {playersBought}/{TOTAL_PLAYERS}
+                    Squad: {playersBought}/{SQUAD_SIZE}
                   </div>
                 </div>
               </div>
@@ -134,7 +127,10 @@ export function TeamSpendingGrid({ teamStats, purse, formatINR }) {
                         (isLowPurse ? " team-maxbid-warning" : "")
                       }
                     >
-                      Max Bid: {formatINR(maxBid)}
+                      <span className="team-maxbid-label">Max Bid</span>
+                      <strong className="team-maxbid-amount">
+                        {formatINR(maxBid)}
+                      </strong>
                     </div>
                     {isLowPurse && (
                       <div className="team-maxbid-subtext">

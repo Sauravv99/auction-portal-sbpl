@@ -8,7 +8,6 @@ export default function PlayersCarousel({
   updateItem,
   removeRow,
   viewMode,
-  error,
   saveToGist,
   ChildComponent,
 }) {
@@ -74,8 +73,6 @@ export default function PlayersCarousel({
 
   return (
     <div className="container p-4 players-carousel-wrapper">
-      {error && <div className="alert alert-danger mb-3">{error}</div>}
-
       {/* Toolbar: filters + search */}
       <div className="carousel-toolbar mb-3 d-flex flex-column flex-md-row align-items-md-center gap-3">
         {/* Filter pills */}

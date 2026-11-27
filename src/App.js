@@ -10,8 +10,23 @@ import { HomeLogin } from "./loginHome/homelogin";
 import AllTeamsComponent from "./allteams/allteamsComponent";
 import FooterComponent from "./footer/footer";
 import { PlayerSoldModal } from "./celebrations/auctionCelebration";
+import {
+  calculateTeamStats,
+  TEAM_PURSE,
+  validateAuctionUpdate,
+} from "./utils/auctionRules";
 
 const LOGIN_KEY = "SBPL_LOGIN"; // ✅ localStorage key
+
+function AuctionNotice({ message }) {
+  return (
+    <div className="auction-notice" role="status" aria-live="polite">
+      <i className="bi bi-exclamation-triangle" aria-hidden="true" />
+      <strong>Warning</strong>
+      <span>{message}</span>
+    </div>
+  );
+}
 
 export default function App() {
   const GIST_ID = process.env.REACT_APP_GIST_ID; // or read from env/server later
@@ -28,27 +43,15 @@ export default function App() {
   const [viewMode, setViewMode] = useState("carousel");
   // const [showAuctionCelebration, setShowAuctionCelebration] = useState(false);
 
-  const [lastSaveTime, setLastSaveTime] = useState(0);        // timestamp of last successful save
-const [lastSoldPlayer, setLastSoldPlayer] = useState(null); // player to show in modal
-const [showSoldModal, setShowSoldModal] = useState(false);
+  const [lastSaveTime, setLastSaveTime] = useState(0); // timestamp of last successful save
+  const [lastSoldPlayer, setLastSoldPlayer] = useState(null);
+  const [showSoldModal, setShowSoldModal] = useState(false);
 
 
   // ✅ login state now synced with localStorage
   const [login, setLogin] = useState(false);
 
   const [showTeams, setshowTeams] = useState(false);
-  const PURSE = 50000000;
-
-  const TEAMS = [
-    "KKR",
-    // "CSK",
-    "SSS",
-    "RCB",
-    // "Bombaywala 11",
-    // "Director King - Srimali Warriors",
-    "NT",
-  ];
-
   const [teamStats, setTeamStats] = useState([]);
 
   const load = useCallback(async () => {
@@ -69,8 +72,13 @@ const [showSoldModal, setShowSoldModal] = useState(false);
       const file = gist.files && gist.files[FILE_NAME];
       if (!file) throw new Error(`${FILE_NAME} not found in gist`);
       const parsed = JSON.parse(file.content);
-      const arr = Array.isArray(parsed) ? parsed : parsed.items ?? parsed;
-      setPlayers(Array.isArray(arr) ? arr : []);
+      const arr = Array.isArray(parsed)
+        ? parsed
+        : Array.isArray(parsed?.items)
+        ? parsed.items
+        : null;
+      if (!arr) throw new Error(`${FILE_NAME} must contain a players array`);
+      setPlayers(arr);
     } catch (err) {
       setError(err.message || String(err));
       setPlayers([]);
@@ -113,46 +121,7 @@ const [showSoldModal, setShowSoldModal] = useState(false);
     }).format(value)}`;
 
   useEffect(() => {
-    if (!players || players.length === 0) {
-      const zeroStats = TEAMS.map((team) => ({
-        team,
-        spent: 0,
-        remaining: PURSE,
-        playersBought: 0,
-      }));
-      setTeamStats(zeroStats);
-      return;
-    }
-
-    const spendMap = {};
-    const countMap = {};
-
-    TEAMS.forEach((team) => {
-      spendMap[team] = 0;
-      countMap[team] = 0;
-    });
-
-    players.forEach((player) => {
-      if (player.Sold === "Yes" && spendMap.hasOwnProperty(player.Team)) {
-        spendMap[player.Team] += Number(player.Price || 0);
-        countMap[player.Team] += 1;
-      }
-    });
-
-    const stats = TEAMS.map((team) => {
-      const spent = spendMap[team] || 0;
-      const bought = countMap[team] || 0;
-      const remaining = PURSE - spent;
-
-      return {
-        team,
-        spent,
-        remaining,
-        playersBought: bought,
-      };
-    });
-
-    setTeamStats(stats);
+    setTeamStats(calculateTeamStats(players || []));
   }, [players]);
 
 function getLastUpdatedPlayerSinceLastSave(playersList, lastSaveTs) {
@@ -170,20 +139,21 @@ function getLastUpdatedPlayerSinceLastSave(playersList, lastSaveTs) {
 
 
   function updateItem(index, field, value) {
-  setPlayers((prev) => {
-    const copy = (prev || []).map((it) => ({ ...it }));
-
-    if (copy[index]?.[field] !== value) {
-      copy[index] = {
-        ...copy[index],
-        [field]: value,
-        "last-updated": Date.now(),
-      };
+    const result = validateAuctionUpdate(players || [], index, field, value);
+    if (result.error) {
+      setError(result.error);
+      return;
     }
-    // console.log("copy",copy);
-    return copy;
-  });
-}
+
+    setError(null);
+    setPlayers((previous) =>
+      (previous || []).map((player, playerIndex) =>
+        playerIndex === index
+          ? { ...result.player, "last-updated": Date.now() }
+          : player
+      )
+    );
+  }
 // console.log("Renderinggggggggg")
 
   function addRow() {
@@ -402,11 +372,7 @@ async function mongoUpdatePlayers(playersArray) {
 
   return (
     <div className={`app-container app-${viewMode}`}>
-      {error && (
-        <div style={{ color: "crimson", marginBottom: 12 }}>
-          <strong>Error:</strong> {error}
-        </div>
-      )}
+      {!login && error && <AuctionNotice message={error} />}
 
       {login ? (
         <>
@@ -434,7 +400,6 @@ async function mongoUpdatePlayers(playersArray) {
                   addRow={addRow}
                   saveToGist={saveToGist}
                   saving={saving}
-                  error={error}
                   viewMode={viewMode}
                   ChildComponent={PlayerCard}
                 />
@@ -456,10 +421,12 @@ async function mongoUpdatePlayers(playersArray) {
             <AllTeamsComponent players={players} />
           )}
 
+          {error && <AuctionNotice message={error} />}
+
           <div>
             <TeamSpendingGrid
               teamStats={teamStats}
-              purse={PURSE}
+              purse={TEAM_PURSE}
               formatINR={formatINR}
             />
           </div>
