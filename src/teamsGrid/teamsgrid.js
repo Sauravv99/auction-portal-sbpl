@@ -1,5 +1,6 @@
 import kkrLogo from "../assests/images/KKR-logo.jpg";
 import cskLogo from "../assests/images/CSK-logo.jpg";
+import rcbLogo from "../assests/images/RCB-logo.jpg";
 import bwLogo from "../assests/images/Bombaywala 11-logo.jpg";
 import sssLogo from "../assests/images/SSS-logo.jpg";
 import swLogo from "../assests/images/Director King - Srimali Warriors-logo.jpg";
@@ -7,22 +8,23 @@ import ntLogo from "../assests/images/Nagpur Titans-logo.jpg";
 import "./teamsgrid.css";
 
 export function TeamSpendingGrid({ teamStats, purse, formatINR }) {
-  const TEAM_LOGOS = {
+ const TEAM_LOGOS = {
     KKR: kkrLogo,
-    CSK: cskLogo,
+    RCB: rcbLogo,
     SSS: sssLogo,
-    "Bombaywala 11": bwLogo,
-    "Director King - Srimali Warriors": swLogo,
-    "Nagpur Titans": ntLogo,
+    // "Bombaywala 11": bwLogo,
+    // "Director King - Srimali Warriors": swLogo,
+    "NT": ntLogo,
   };
 
   const TEAM_NAMES = {
-    KKR: "KKR",
-    CSK: "CSK",
-    SSS: "SSS",
-    "Bombaywala 11": "B11",
-    "Director King - Srimali Warriors": "DKSW",
-    "Nagpur Titans": "NT",
+    KKR: "Kalash Knight Riders",
+    // CSK: "Central Super Kings",
+    SSS: "Shrimali Super Strikers",
+    RCB:"Royal Challengers Brahmin",
+    // "Bombaywala 11": "Bombaywala 11",
+    // "Director King - Srimali Warriors": "Director King - Srimali Warriors",
+    "NT": "Nagpur Titans",
   };
 
   const TOTAL_PLAYERS = 6;

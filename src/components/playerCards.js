@@ -60,11 +60,12 @@ export function PlayerCard({
 }) {
   const TEAM_NAMES = {
     KKR: "Kalash Knight Riders",
-    CSK: "Central Super Kings",
+    // CSK: "Central Super Kings",
     SSS: "Shrimali Super Strikers",
-    "Bombaywala 11": "Bombaywala 11",
-    "Director King - Srimali Warriors": "Director King - Srimali Warriors",
-    "Nagpur Titans": "Nagpur Titans",
+    RCB: "Royal Challengers Brahmin",
+    // "Bombaywala 11": "Bombaywala 11",
+    // "Director King - Srimali Warriors": "Director King - Srimali Warriors",
+    NT: "Nagpur Titans",
     "Not Reserved": "Not Reserved",
   };
 
@@ -286,14 +287,13 @@ export function PlayerCard({
                     }
                   >
                     <option value="Not Reserved">Select Team</option>
-                    <option value="Bombaywala 11">Bombaywala 11</option>
-                    <option value="CSK">Central Super Kings</option>
+                    {/* <option value="Bombaywala 11">Bombaywala 11</option> */}
+                    {/* <option value="CSK">Central Super Kings</option> */}
                     <option value="KKR">Kalash Knight Riders</option>
                     <option value="SSS">Shrimali Super Strikers</option>
-                    <option value="Nagpur Titans">Nagpur Titans</option>
-                    <option value="Director King - Srimali Warriors">
-                      Director King - Srimali Warriors
-                    </option>
+                    <option value="NT">Nagpur Titans</option>
+                    <option value="RCB">Royal Challengers Brahmin</option>
+                    {/* <option value="Director King - Srimali Warriors"> Director King - Srimali Warriors </option> */}
                   </select>
                 </div>
 

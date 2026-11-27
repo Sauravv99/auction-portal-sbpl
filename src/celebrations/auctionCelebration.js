@@ -11,11 +11,12 @@ export function PlayerSoldModal({ open, onClose, player }) {
   
   const TEAM_NAMES = {
     KKR: "Kalash Knight Riders",
-    CSK: "Central Super Kings",
+    // CSK: "Central Super Kings",
     SSS: "Shrimali Super Strikers",
-    "Bombaywala 11": "Bombaywala 11",
-    "Director King - Srimali Warriors": "Director King - Srimali Warriors",
-    "Nagpur Titans": "Nagpur Titans",
+    RCB: "Royal Challengers Brahmin",
+    // "Bombaywala 11": "Bombaywala 11",
+    // "Director King - Srimali Warriors": "Director King - Srimali Warriors",
+    "NT": "Nagpur Titans",
   };
   
   const audioRef = useRef(null);

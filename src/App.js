@@ -41,11 +41,12 @@ const [showSoldModal, setShowSoldModal] = useState(false);
 
   const TEAMS = [
     "KKR",
-    "CSK",
+    // "CSK",
     "SSS",
-    "Bombaywala 11",
-    "Director King - Srimali Warriors",
-    "Nagpur Titans",
+    "RCB",
+    // "Bombaywala 11",
+    // "Director King - Srimali Warriors",
+    "NT",
   ];
 
   const [teamStats, setTeamStats] = useState([]);

@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useEffect } from "react";
 import kkrLogo from "../assests/images/KKR-logo.jpg";
 import cskLogo from "../assests/images/CSK-logo.jpg";
+import rcbLogo from "../assests/images/RCB-logo.jpg";
 import bwLogo from "../assests/images/Bombaywala 11-logo.jpg";
 import sssLogo from "../assests/images/SSS-logo.jpg";
 import swLogo from "../assests/images/Director King - Srimali Warriors-logo.jpg";
@@ -73,20 +74,21 @@ const ReservedTeamsCarousel = ({
 
    const TEAM_LOGOS = {
     KKR: kkrLogo,
-    CSK: cskLogo,
+    RCB: rcbLogo,
     SSS: sssLogo,
-    "Bombaywala 11": bwLogo,
-    "Director King - Srimali Warriors": swLogo,
-    "Nagpur Titans": ntLogo,
+    // "Bombaywala 11": bwLogo,
+    // "Director King - Srimali Warriors": swLogo,
+    "NT": ntLogo,
   };
 
   const TEAM_NAMES = {
     KKR: "Kalash Knight Riders",
-    CSK: "Central Super Kings",
+    // CSK: "Central Super Kings",
     SSS: "Shrimali Super Strikers",
-    "Bombaywala 11": "Bombaywala 11",
-    "Director King - Srimali Warriors": "Director King - Srimali Warriors",
-    "Nagpur Titans": "Nagpur Titans",
+    RCB:"Royal Challengers Brahmin",
+    // "Bombaywala 11": "Bombaywala 11",
+    // "Director King - Srimali Warriors": "Director King - Srimali Warriors",
+    "NT": "Nagpur Titans",
   };
 
   return (
