@@ -73,6 +73,7 @@ select:focus-visible {
 }
 
 .auction-notice {
+  position: relative;
   z-index: 20;
   width: min(1412px, calc(100% - 68px));
   margin: 0 auto 12px;
@@ -80,23 +81,30 @@ select:focus-visible {
   align-items: baseline;
   gap: 8px;
   padding: 10px 14px;
-  border: 1px solid rgba(223, 124, 112, 0.34);
-  border-left: 3px solid #ef6a62;
+  border: 1px solid rgba(255, 123, 113, 0.62);
+  border-left: 5px solid #ff6259;
   border-radius: 10px;
-  color: #f4d0ca;
-  background: linear-gradient(110deg, rgba(109, 38, 38, 0.44), rgba(54, 22, 26, 0.48));
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
-  font-size: 0.86rem;
+  color: #fff0ed;
+  background: linear-gradient(110deg, rgba(112, 31, 32, 0.88), rgba(63, 20, 25, 0.92));
+  box-shadow: 0 0 0 1px rgba(255, 98, 89, 0.16), 0 8px 24px rgba(0, 0, 0, 0.28);
+  font-size: 0.9rem;
+  animation: auction-warning-flash 1.5s ease-in-out infinite;
 }
 
 .auction-notice > i {
-  color: #ff7b71;
-  font-size: 0.95rem;
+  color: #ff8b82;
+  font-size: 1.05rem;
+  text-shadow: 0 0 12px rgba(255, 98, 89, 0.7);
 }
 
 .auction-notice strong {
-  color: #ffaba2;
+  padding: 3px 7px;
+  border: 1px solid rgba(255, 165, 157, 0.38);
+  border-radius: 5px;
+  color: #fff2ef;
+  background: rgba(230, 69, 61, 0.24);
   font-size: 0.75rem;
+  font-weight: 850;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -104,6 +112,19 @@ select:focus-visible {
 .auction-notice span {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+@keyframes auction-warning-flash {
+  0%,
+  100% {
+    border-color: rgba(255, 123, 113, 0.62);
+    box-shadow: 0 0 0 1px rgba(255, 98, 89, 0.16), 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+  50% {
+    border-color: rgba(255, 154, 145, 0.98);
+    background: linear-gradient(110deg, rgba(145, 37, 37, 0.97), rgba(82, 22, 31, 0.98));
+    box-shadow: 0 0 0 4px rgba(255, 98, 89, 0.14), 0 0 30px rgba(255, 74, 65, 0.52);
+  }
 }
 
 /* Auction room header and controls */
@@ -2141,6 +2162,10 @@ select:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .auction-notice {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {
