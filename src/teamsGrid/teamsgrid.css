@@ -262,3 +262,95 @@
     align-items: flex-start;
   }
 }
+
+/* Keep the key auction figures prominent within the existing four-column grid. */
+.team-spending-grid .team-card {
+  min-height: 220px;
+  gap: 12px;
+  padding: 20px 16px 14px;
+}
+
+.team-spending-grid .team-card .team-card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: auto;
+  padding: 9px 10px;
+}
+
+.team-spending-grid .team-card .team-metric {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.team-spending-grid .team-card .team-metric span {
+  flex-shrink: 0;
+  font-size: 0.65rem;
+}
+
+.team-spending-grid .team-card .team-metric strong {
+  min-width: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.team-spending-grid .team-card .team-metric.spent strong {
+  font-size: 0.95rem;
+}
+
+.team-spending-grid .team-card .team-metric.remaining strong {
+  font-size: clamp(1.1rem, 1.4vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.team-spending-grid .team-card .team-metric.remaining {
+  padding-top: 7px;
+  border-top: 1px solid rgba(176, 190, 197, 0.12);
+}
+
+.team-spending-grid .team-card .team-maxbid-wrapper {
+  position: static;
+  width: 100%;
+  transform: none;
+  padding: 8px 10px;
+  border: 1px solid rgba(223, 183, 94, 0.24);
+  border-radius: 10px;
+  background: rgba(4, 10, 16, 0.34);
+  text-align: left;
+}
+
+.team-spending-grid .team-card .team-maxbid {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.team-spending-grid .team-card .team-maxbid-label {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+}
+
+.team-spending-grid .team-card .team-maxbid-amount {
+  padding: 3px 7px;
+  font-size: clamp(1.1rem, 1.45vw, 1.45rem);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.team-spending-grid .team-card .team-maxbid.team-maxbid-warning {
+  color: #fffbeb;
+  background: transparent;
+}
