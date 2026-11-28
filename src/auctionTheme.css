@@ -80,22 +80,22 @@ select:focus-visible {
   align-items: baseline;
   gap: 8px;
   padding: 10px 14px;
-  border: 1px solid rgba(223, 183, 94, 0.3);
-  border-left: 3px solid var(--auction-gold);
+  border: 1px solid rgba(223, 124, 112, 0.34);
+  border-left: 3px solid #ef6a62;
   border-radius: 10px;
-  color: #f0dfb9;
-  background: linear-gradient(110deg, rgba(91, 70, 37, 0.35), rgba(45, 39, 29, 0.42));
+  color: #f4d0ca;
+  background: linear-gradient(110deg, rgba(109, 38, 38, 0.44), rgba(54, 22, 26, 0.48));
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
   font-size: 0.86rem;
 }
 
 .auction-notice > i {
-  color: var(--auction-gold);
+  color: #ff7b71;
   font-size: 0.95rem;
 }
 
 .auction-notice strong {
-  color: #f1d58e;
+  color: #ffaba2;
   font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -137,7 +137,7 @@ select:focus-visible {
   display: block;
   margin-bottom: 4px;
   color: var(--auction-gold);
-  content: "SBPL 2026  /  LIVE AUCTION";
+  content: "SBPL 2027  /  LIVE AUCTION";
   font-size: 0.64rem;
   font-weight: 750;
   letter-spacing: 0.2em;
@@ -1542,6 +1542,601 @@ select:focus-visible {
   .app-grid .player-image {
     width: 128px;
     height: 180px;
+  }
+}
+
+/* Split 2027 login landing */
+.auction-login-page {
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--auction-text);
+  background:
+    radial-gradient(ellipse at 82% 55%, rgba(52, 83, 91, 0.15), transparent 38%),
+    #07101a;
+}
+
+.login-banner {
+  position: relative;
+  height: clamp(340px, 42vw, 720px);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(223, 183, 94, 0.24);
+  background: #080f19;
+}
+
+.login-banner-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.login-banner-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 11, 20, 0.74), rgba(5, 11, 20, 0.18) 48%, transparent 76%),
+    linear-gradient(0deg, rgba(5, 10, 17, 0.9), transparent 48%);
+}
+
+.login-banner-copy {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(24px, 4vw, 56px);
+  left: clamp(24px, 7vw, 112px);
+  max-width: min(660px, 60%);
+  color: #fffaf0;
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.55);
+}
+
+.login-banner-kicker,
+.login-section-kicker {
+  display: inline-block;
+  color: #e8c879;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.login-banner-copy h1 {
+  margin: 10px 0 8px;
+  color: #fffaf0;
+  font-size: clamp(2rem, 4.2vw, 4.25rem);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.login-banner-copy p {
+  margin: 0;
+  color: #e2d7bd;
+  font-size: clamp(0.82rem, 1.3vw, 1.02rem);
+  letter-spacing: 0.04em;
+}
+
+.login-banner-stamp {
+  position: absolute;
+  z-index: 1;
+  top: 26px;
+  right: clamp(20px, 5vw, 70px);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  border: 1px solid rgba(242, 217, 146, 0.44);
+  border-radius: 9px;
+  color: #f3dfa9;
+  background: rgba(8, 17, 26, 0.72);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(12px);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.login-content-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: min(1320px, calc(100% - 64px));
+  grid-template-columns: minmax(310px, 0.82fr) minmax(0, 1.18fr);
+  align-items: start;
+  gap: 20px;
+  margin: -30px auto 38px;
+}
+
+.login-access-panel {
+  padding: clamp(22px, 2.5vw, 34px);
+  border: 1px solid rgba(223, 183, 94, 0.25);
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(223, 183, 94, 0.1), transparent 48%),
+    linear-gradient(145deg, rgba(20, 33, 47, 0.98), rgba(10, 19, 29, 0.98));
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.34);
+}
+
+.login-access-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #b7c1c5;
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.login-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--auction-green);
+  box-shadow: 0 0 12px rgba(120, 213, 165, 0.65);
+}
+
+.login-access-panel h2 {
+  margin: 18px 0 7px;
+  color: #f7f3e8;
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
+  font-weight: 760;
+  letter-spacing: -0.04em;
+}
+
+.login-access-description {
+  margin: 0;
+  color: #9eacb5;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.auction-login-page .split-login {
+  display: grid;
+  max-width: none;
+  gap: 9px;
+  margin-top: 24px;
+}
+
+.login-password-label {
+  color: #b8c2c8;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+}
+
+.login-password-field {
+  position: relative;
+}
+
+.login-password-field > i {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  color: #a8925d;
+  font-size: 0.95rem;
+  transform: translateY(-50%);
+}
+
+.auction-login-page .login-input {
+  width: 100%;
+  min-height: 50px;
+  margin: 0;
+  padding: 12px 14px 12px 43px;
+  border: 1px solid rgba(176, 190, 197, 0.2);
+  border-radius: 9px;
+  color: #f2f4f1;
+  background: rgba(5, 12, 20, 0.72);
+}
+
+.auction-login-page .login-input:focus {
+  border-color: rgba(223, 183, 94, 0.66);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(223, 183, 94, 0.1);
+}
+
+.auction-login-page .login-input.input-error {
+  border-color: rgba(223, 124, 112, 0.58);
+}
+
+.auction-login-page .login-input.input-success {
+  border-color: rgba(120, 213, 165, 0.55);
+}
+
+.auction-login-page .login-error,
+.auction-login-page .login-success {
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.auction-login-page .login-error {
+  color: #f0a69b;
+}
+
+.auction-login-page .login-success {
+  color: #9de0b7;
+}
+
+.auction-login-page .login-btn {
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border: 1px solid rgba(245, 220, 159, 0.55);
+  border-radius: 9px;
+  color: #1d211e;
+  background: linear-gradient(135deg, #f1d992, #d2a54a);
+  box-shadow: 0 8px 22px rgba(191, 144, 52, 0.16);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.auction-login-page .login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(191, 144, 52, 0.24);
+}
+
+.auction-login-page .login-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(176, 190, 197, 0.12);
+  color: #8797a2;
+  font-size: 0.68rem;
+}
+
+.auction-login-page .login-note i {
+  color: #c4a65c;
+}
+
+.login-side-column {
+  display: grid;
+  gap: 14px;
+}
+
+.auction-login-page .login-preview-panel {
+  width: 100%;
+  margin: 0;
+  padding: clamp(17px, 2vw, 24px);
+  border: 1px solid rgba(223, 183, 94, 0.2);
+  border-radius: 15px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(223, 183, 94, 0.08), transparent 54%),
+    linear-gradient(145deg, #162331, #0e1924);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.23);
+}
+
+.login-preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.login-preview-heading .carousel-title {
+  margin: 5px 0 3px;
+  color: #f2eee3;
+  font-size: 1.1rem;
+  font-weight: 730;
+}
+
+.login-preview-heading .carousel-subtitle {
+  margin: 0;
+  color: #9aa8b2;
+  font-size: 0.75rem;
+}
+
+.login-preview-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(223, 183, 94, 0.26);
+  border-radius: 12px;
+  color: #e4c675;
+  background: rgba(223, 183, 94, 0.08);
+  font-size: 1.1rem;
+}
+
+.auction-login-page .reserved-carousel-wrapper {
+  max-width: none;
+  margin: 0;
+}
+
+.auction-login-page .reserved-team-card {
+  min-height: 220px;
+  border-color: rgba(176, 190, 197, 0.14);
+  border-radius: 12px;
+  background: rgba(5, 13, 21, 0.55);
+  box-shadow: none;
+}
+
+.auction-login-page .reserved-team-card-header {
+  border-color: rgba(176, 190, 197, 0.12);
+}
+
+.auction-login-page .reserved-team-card .team-name {
+  color: #f1eee5;
+}
+
+.auction-login-page .reserved-team-card .player-row {
+  border-color: rgba(176, 190, 197, 0.1);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.auction-login-page .login-organizers {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin: 0 !important;
+  padding: 13px 15px;
+  border: 1px solid rgba(223, 183, 94, 0.15);
+  border-radius: 13px;
+  background: rgba(17, 29, 42, 0.72);
+}
+
+.auction-login-page .login-organizers .meta-designer-card {
+  margin: 0;
+  padding: 8px 10px;
+}
+
+.auction-login-page .login-organizers .meta-avatar {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+}
+
+.auction-login-page .login-organizers .meta-avatar img {
+  object-position: center 20%;
+}
+
+.auction-login-page .login-organizers .meta-label {
+  color: #9aa8b2;
+  font-size: 0.58rem;
+}
+
+.auction-login-page .login-organizers .meta-name {
+  font-size: 0.72rem;
+  letter-spacing: 0.015em;
+}
+
+.auction-login-page .login-organizers .meta-organizers {
+  min-width: 0;
+}
+
+.auction-login-page .login-organizers .meta-title {
+  margin: 12px 0 6px;
+  font-size: 0.61rem;
+}
+
+.auction-login-page .login-organizers .meta-list {
+  gap: 5px;
+}
+
+.auction-login-page .login-organizers .organizer-pill {
+  padding: 4px 8px;
+  font-size: 0.62rem;
+}
+
+@media (max-width: 900px) {
+  .login-banner {
+    height: clamp(340px, 52vw, 560px);
+  }
+
+  .login-content-grid {
+    width: min(720px, calc(100% - 40px));
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: -22px;
+  }
+
+  .login-access-panel {
+    order: 0;
+  }
+
+  .login-side-column {
+    order: 1;
+  }
+
+  .auction-login-page .login-organizers {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .login-banner {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 2 / 1;
+  }
+
+  .login-banner-image {
+    object-fit: cover;
+  }
+
+  .login-banner-wash {
+    background: linear-gradient(0deg, rgba(5, 10, 17, 0.72), transparent 62%);
+  }
+
+  .login-banner-copy {
+    right: 12px;
+    bottom: 10px;
+    left: 14px;
+    max-width: 100%;
+  }
+
+  .login-banner-copy h1 {
+    margin: 5px 0 0;
+    font-size: clamp(1rem, 5vw, 1.35rem);
+    letter-spacing: -0.025em;
+  }
+
+  .login-banner-copy p,
+  .login-banner-stamp {
+    display: none;
+  }
+
+  .login-banner-kicker {
+    font-size: 0.53rem;
+    letter-spacing: 0.12em;
+  }
+
+  .login-content-grid {
+    width: calc(100% - 28px);
+    gap: 13px;
+    margin: -8px auto 22px;
+  }
+
+  .login-access-panel {
+    padding: 20px 17px;
+  }
+
+  .auction-login-page .split-login {
+    margin-top: 18px;
+  }
+
+  .auction-login-page .login-preview-panel {
+    padding: 16px 13px;
+  }
+
+  .auction-login-page .reserved-team-card {
+    min-height: 200px;
+    padding: 16px;
+  }
+}
+
+/* Keep the banner and sign-in together, opposite the team and credits column. */
+.auction-login-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: stretch;
+  overflow: visible;
+}
+
+.login-left-column,
+.login-right-column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(22px, 3vw, 48px);
+}
+
+.login-left-column {
+  background:
+    radial-gradient(ellipse at 10% 12%, rgba(223, 183, 94, 0.08), transparent 42%),
+    rgba(5, 12, 20, 0.52);
+}
+
+.login-right-column {
+  border-left: 1px solid rgba(223, 183, 94, 0.16);
+  background:
+    radial-gradient(ellipse at 90% 10%, rgba(52, 83, 91, 0.18), transparent 48%),
+    rgba(9, 18, 28, 0.72);
+}
+
+.login-left-column .login-banner {
+  height: auto;
+  flex: 0 0 auto;
+  aspect-ratio: 1.9 / 1;
+  border: 1px solid rgba(223, 183, 94, 0.24);
+  border-radius: 16px;
+}
+
+.login-left-column .login-banner-image {
+  object-position: center;
+}
+
+.login-left-column .login-banner-copy {
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  max-width: 78%;
+}
+
+.login-left-column .login-banner-copy h1 {
+  max-width: 550px;
+  font-size: clamp(1.65rem, 3vw, 2.8rem);
+  line-height: 1.05;
+}
+
+.login-left-column .login-banner-stamp {
+  top: 16px;
+  right: 16px;
+  padding: 8px 10px;
+  font-size: 0.57rem;
+}
+
+.login-left-column .login-access-panel {
+  flex: 1;
+}
+
+.login-right-column .login-preview-panel {
+  flex: 1;
+}
+
+.auction-login-page .login-organizers {
+  grid-template-columns: minmax(155px, 0.72fr) minmax(0, 1.28fr);
+  align-items: start;
+  padding: 15px;
+}
+
+@media (max-width: 960px) {
+  .auction-login-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .login-left-column,
+  .login-right-column {
+    padding: clamp(18px, 4vw, 32px);
+  }
+
+  .login-left-column .login-banner {
+    aspect-ratio: 2.15 / 1;
+  }
+
+  .login-right-column {
+    border-top: 1px solid rgba(223, 183, 94, 0.16);
+    border-left: 0;
+  }
+
+  .auction-login-page .login-organizers {
+    grid-template-columns: minmax(155px, 0.65fr) minmax(0, 1.35fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .login-left-column,
+  .login-right-column {
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .login-left-column .login-banner {
+    aspect-ratio: 1.7 / 1;
+  }
+
+  .login-left-column .login-banner-copy {
+    right: 14px;
+    bottom: 12px;
+    left: 14px;
+    max-width: 100%;
+  }
+
+  .login-left-column .login-banner-copy h1 {
+    font-size: clamp(1.1rem, 5vw, 1.55rem);
+  }
+
+  .auction-login-page .login-organizers {
+    grid-template-columns: 1fr;
   }
 }
 

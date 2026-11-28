@@ -462,3 +462,409 @@
     font-size: 0.9rem;
   }
 }
+
+/* Auction-night sale confirmation */
+.ps-overlay {
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: clamp(12px, 3vw, 36px);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(196, 151, 59, 0.18), transparent 42%),
+    radial-gradient(ellipse at 10% 85%, rgba(27, 119, 106, 0.16), transparent 35%),
+    rgba(2, 7, 13, 0.88);
+  backdrop-filter: blur(12px);
+}
+
+.ps-modal {
+  width: min(980px, 100%);
+  max-width: 980px;
+  max-height: calc(100vh - 48px);
+  margin: auto;
+  padding: clamp(18px, 3vw, 30px);
+  overflow: auto;
+  border: 1px solid rgba(222, 186, 104, 0.38);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(196, 151, 59, 0.11), transparent 34%),
+    linear-gradient(145deg, #142131 0%, #0b1420 58%, #101a26 100%);
+  box-shadow:
+    0 32px 100px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.035) inset;
+  animation: ps-modal-pop 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.ps-bg-blur {
+  display: none;
+}
+
+.ps-header {
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.ps-header-left {
+  gap: 7px;
+}
+
+.ps-league-pill {
+  width: fit-content;
+  padding: 5px 10px;
+  border-color: rgba(224, 188, 104, 0.35);
+  color: #e8ca80;
+  background: rgba(224, 188, 104, 0.08);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.ps-header-title {
+  color: #f3f0e8;
+  font-size: clamp(1rem, 2vw, 1.28rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.ps-close-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border: 1px solid rgba(193, 205, 215, 0.16);
+  color: #bac6ce;
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 1rem;
+}
+
+.ps-close-icon:hover {
+  border-color: rgba(224, 188, 104, 0.45);
+  color: #fff;
+  background: rgba(224, 188, 104, 0.12);
+}
+
+.ps-divider {
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, transparent, rgba(224, 188, 104, 0.42), transparent);
+}
+
+.ps-content {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: stretch;
+  gap: clamp(14px, 2.2vw, 22px);
+}
+
+.ps-player-card,
+.ps-transfer-panel {
+  border: 1px solid rgba(178, 193, 204, 0.13);
+  border-radius: 18px;
+  background: rgba(5, 12, 20, 0.52);
+  box-shadow: none;
+}
+
+.ps-player-card {
+  padding: 12px;
+  animation: ps-slide-left 0.32s ease-out 0.04s both;
+}
+
+.ps-player-photo-wrapper {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgba(226, 190, 106, 0.18);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(61, 85, 97, 0.34), transparent 60%),
+    #08111b;
+  box-shadow: none;
+}
+
+.ps-player-photo {
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
+
+.ps-player-placeholder {
+  font-size: 4rem;
+  font-weight: 800;
+  color: #d3b669;
+  background: linear-gradient(145deg, #172637, #09121c);
+}
+
+.ps-sold-badge {
+  left: 12px;
+  bottom: 12px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 241, 195, 0.42);
+  background: linear-gradient(135deg, #d9b866, #a87b2c);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
+  transform: none;
+  animation: ps-sold-pop 0.28s ease-out 0.2s both;
+}
+
+.ps-sold-badge span {
+  color: #171711;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+.ps-player-meta {
+  margin-top: 14px;
+}
+
+.ps-player-name {
+  color: #f6f2e8;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 780;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.ps-player-role {
+  margin-top: 6px;
+  color: #9eacb7;
+  font-size: 0.74rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ps-transfer-panel {
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 28px);
+  border-color: rgba(224, 188, 104, 0.2);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(224, 188, 104, 0.075), transparent 45%),
+    rgba(9, 17, 27, 0.78);
+  animation: ps-slide-right 0.32s ease-out 0.08s both;
+}
+
+.ps-transfer-main {
+  margin-bottom: 18px;
+}
+
+.ps-transfer-label {
+  color: #c9ab63;
+  font-size: 0.66rem;
+  font-weight: 850;
+  letter-spacing: 0.16em;
+}
+
+.ps-team-name {
+  margin: 8px 0 7px;
+  color: #fffaf0;
+  font-size: clamp(1.4rem, 3vw, 2.15rem);
+  font-weight: 820;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.ps-transfer-sub {
+  color: #9eacb7;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.ps-pricing-row {
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.ps-price-box {
+  min-width: 0;
+  padding: 14px;
+  border-color: rgba(178, 193, 204, 0.14);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.ps-price-box-primary {
+  border-color: rgba(224, 188, 104, 0.46);
+  background:
+    linear-gradient(145deg, rgba(224, 188, 104, 0.14), rgba(224, 188, 104, 0.035)),
+    rgba(255, 255, 255, 0.025);
+}
+
+.ps-price-label {
+  color: #9eacb7;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.ps-price-box-primary .ps-price-label {
+  color: #dec578;
+}
+
+.ps-price-value {
+  margin-top: 7px;
+  color: #f4f1e7;
+  font-size: clamp(1rem, 2vw, 1.36rem);
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.ps-price-box-primary .ps-price-value {
+  color: #f0d889;
+  font-size: clamp(1.15rem, 2.4vw, 1.65rem);
+}
+
+.ps-meta-row {
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(178, 193, 204, 0.1);
+  border-bottom: 1px solid rgba(178, 193, 204, 0.1);
+}
+
+.ps-meta-label {
+  color: #84939e;
+  font-size: 0.59rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.ps-meta-value {
+  margin-top: 5px;
+  color: #e5e9e9;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.ps-meta-success {
+  color: #9cdbb5;
+}
+
+.ps-ticker {
+  margin-bottom: 16px;
+  border-color: rgba(224, 188, 104, 0.15);
+  background: rgba(224, 188, 104, 0.055);
+  mask-image: none;
+}
+
+.ps-ticker-inner {
+  padding: 9px 0;
+  color: #d4c38f;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  animation-duration: 22s;
+}
+
+.ps-cta-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 240, 190, 0.48);
+  border-radius: 11px;
+  color: #191812;
+  background: linear-gradient(135deg, #f1d992, #c99d46);
+  box-shadow: 0 10px 24px rgba(191, 144, 52, 0.18);
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0.06em;
+}
+
+.ps-cta-btn:hover {
+  color: #111;
+  background: linear-gradient(135deg, #f6e5ad, #d5ab59);
+  box-shadow: 0 12px 28px rgba(191, 144, 52, 0.25);
+}
+
+@media (max-width: 768px) {
+  .ps-modal {
+    max-height: calc(100vh - 28px);
+    padding: 18px;
+  }
+
+  .ps-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .ps-player-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 10px;
+  }
+
+  .ps-player-photo-wrapper {
+    width: 104px;
+    height: 116px;
+    flex: 0 0 104px;
+    aspect-ratio: auto;
+  }
+
+  .ps-player-meta {
+    min-width: 0;
+    margin: 0;
+    text-align: left;
+  }
+
+  .ps-transfer-panel {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ps-overlay {
+    align-items: center;
+    padding: 8px;
+  }
+
+  .ps-modal {
+    max-height: calc(100vh - 16px);
+    margin: auto;
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .ps-header {
+    margin-bottom: 12px;
+  }
+
+  .ps-divider {
+    margin-bottom: 13px;
+  }
+
+  .ps-player-photo-wrapper {
+    width: 82px;
+    height: 94px;
+    flex-basis: 82px;
+  }
+
+  .ps-player-card {
+    gap: 11px;
+  }
+
+  .ps-player-name {
+    font-size: 1rem;
+  }
+
+  .ps-pricing-row {
+    gap: 8px;
+  }
+
+  .ps-price-box {
+    padding: 11px 9px;
+  }
+
+  .ps-meta-row {
+    margin-bottom: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-overlay,
+  .ps-modal,
+  .ps-player-card,
+  .ps-transfer-panel,
+  .ps-sold-badge,
+  .ps-ticker-inner {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

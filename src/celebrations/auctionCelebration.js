@@ -86,7 +86,7 @@ export function PlayerSoldModal({ open, onClose, player }) {
         {/* Header strip */}
         <div className="ps-header">
           <div className="ps-header-left">
-            <span className="ps-league-pill">SBPL 2026</span>
+            <span className="ps-league-pill">SBPL 2027</span>
             <span className="ps-header-title">Player's Deal Confirmed</span>
           </div>
           <button className="ps-close-icon" onClick={onClose}>
@@ -152,7 +152,7 @@ export function PlayerSoldModal({ open, onClose, player }) {
             <div className="ps-meta-row">
               <div className="ps-meta-item">
                 <span className="ps-meta-label">Auction</span>
-                <span className="ps-meta-value">SBPL 2026</span>
+                <span className="ps-meta-value">SBPL 2027</span>
               </div>
               <div className="ps-meta-item">
                 <span className="ps-meta-label">Status</span>
@@ -169,7 +169,7 @@ export function PlayerSoldModal({ open, onClose, player }) {
                   BID LOCKED • SQUAD UPDATED •{" "}
                 </span>
                 <span>
-                  SBPL 2026 • NEXT PLAYER ON THE BLOCK • LIVE BIDDING CONTINUES •{" "}
+                  SBPL 2027 • NEXT PLAYER ON THE BLOCK • LIVE BIDDING CONTINUES •{" "}
                 </span>
               </div>
             </div>
